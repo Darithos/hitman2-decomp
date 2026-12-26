@@ -33,17 +33,24 @@ inputs and their results, memory and calls are compared. (About 50 of those test
 were left out.) The complete private set was also used in real play with no known bugs left.
 This smaller public set has had the offline tests only, so please report anything odd.
 
-## Requirements
+## Download
 
-- Windows, Visual Studio 2022 with the C++ desktop workload, CMake 3.24 or newer.
-- The GOG release of the game, with its `hitman2.exe` **unpacked**. The shipped exe is compressed with UPX. Work on a *copy* of the game
-  folder and run [UPX](https://upx.github.io/) on the copy: `upx -d hitman2.exe`. The result must be 2,838,528 bytes, SHA-256
-  `db9360a8d820765d22acfbd1e0adaae91ddfe4013343e6e75dea543ab3d86460`.
+You do not have to build anything to use the included mods: get the zip from the
+[releases page](https://github.com/Darithos/hitman2-decomp/releases) and follow [Use](#use). You only need to build if you want to write
+your own mod or change one.
+
+## The game exe
+
+You need the GOG release of the game, with its `hitman2.exe` **unpacked**. The shipped exe is compressed with UPX. Work on a *copy* of the game
+folder and run [UPX](https://upx.github.io/) on the copy: `upx -d hitman2.exe`. The result must be 2,838,528 bytes, SHA-256
+`db9360a8d820765d22acfbd1e0adaae91ddfe4013343e6e75dea543ab3d86460`.
 
 Other releases have different code. Every hook compares the bytes at its address first and is skipped if they differ (see `h2re.log`),
 so a wrong exe gives you missing features, not random patches.
 
 ## Build
+
+You need Visual Studio 2022 with the C++ desktop workload, and CMake 3.24 or newer.
 
 ```
 cmake -S . -B build -G "Visual Studio 17 2022" -A Win32
@@ -54,8 +61,8 @@ It must be a 32-bit build (`-A Win32`). The first build takes a while: there are
 
 ## Use
 
-1. Copy `build\bin\Release\h2hook.dll` and `h2launch.exe` next to the unpacked `hitman2.exe` in your copy of the game.
-2. Copy `h2re.sample.ini` there as `h2re.ini` and turn on what you want.
+1. Copy `h2hook.dll` and `h2launch.exe` (from the zip, or from `build\bin\Release`) next to the unpacked `hitman2.exe` in your copy of the game.
+2. Copy `h2re.ini` from the zip there too (in the source it is `h2re.sample.ini`; rename it) and turn on what you want.
 3. Start the game with `h2launch.exe`. `h2re.log` in the same folder tells you what was hooked.
 
 To remove it, delete those files. Some antivirus programs dislike any program that loads a DLL into another one, which is what the launcher does.
