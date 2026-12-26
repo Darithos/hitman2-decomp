@@ -1,0 +1,28 @@
+// Differential test: FUN_0046d280 (0x0046D280, scalar deleting destructor, RET 4) against the original code. The destructor body 0x005DE610 (__thiscall, no stack argument, plain RET,
+// reads ECX first) is mocked and logs ECX; operator delete 0x004029D0 (__cdecl, one stack argument, plain RET, reads no ECX) is mocked by a __cdecl mock that logs the pointer. The
+// flag's bit 0 is driven both ways (random upper bits); EAX = this is compared in full.
+#include "lab.h"
+#include "callmock.h"
+#include "../../src/engine/FUN_0046d280.cpp"
+
+namespace {
+void __cdecl M4029D0(void* p) { lab::rec(0x004029D0, nullptr, p); }
+} // namespace
+
+LAB_TEST(0x0046D280, 30, FUN_0046d280) {
+    typedef void*(__thiscall * Fn)(void*, uint32_t);
+    const Fn original = (Fn)0x0046D280;
+    lab::CallMocks cm;
+    cm.mock(0x005DE610, (void*)&lab::MockU32<0x005DE610>::fn);
+    cm.mock(0x004029D0, (void*)&M4029D0);
+    cm.sites({0x0046D283, 0x0046D290});
+    if (!cm.ok()) c.fail("call mock setup failed");
+    alignas(16) uint8_t self[0x40];
+    lab::Scene sc;
+    sc.add(self, sizeof self);
+    for (int i = 0; i < 3000; ++i) {
+        lab::fill(c.rng, self, sizeof self);
+        const uint32_t flags = c.rng.u32();
+        lab::Both(c, sc, c.rng.u32(), [&] { return original(self, flags); }, [&] { return h2::impl::FUN_0046d280(self, nullptr, flags); });
+    }
+}

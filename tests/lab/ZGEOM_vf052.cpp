@@ -1,0 +1,23 @@
+// Differential test: ZGEOM_vf052 (0x0043D2A0) against the original code.
+#include "lab.h"
+#include "../../src/engine/ZGEOM_vf052.cpp"
+
+LAB_TEST(0x0043D2A0, 37, ZGEOM_vf052) {
+    typedef uint32_t(__thiscall * Fn)(void*, uint32_t);                        // EAX = the flags dword (new value when changed)
+    const Fn original = (Fn)0x0043D2A0;
+    alignas(16) uint8_t obj[0x30];
+    lab::Scene sc;
+    sc.add(obj, sizeof obj);
+    for (int i = 0; i < 4000; ++i) {
+        lab::fill(c.rng, obj, sizeof obj);
+        lab::put32(obj, 0x14, (c.rng.u32() & 0xFFFFFF00u) | c.rng.below(256));     // every combination of the low flag bits
+        uint32_t arg = c.rng.u32();
+        if (c.rng.coin()) arg &= ~0xFFu;                                          // low byte zero, upper bytes random: only AL counts
+        sc.save();
+        const uint32_t eo = lab::Orig(c, [&] { return original(obj, arg); });
+        sc.keepOrig();
+        const uint32_t em = h2::impl::ZGEOM_vf052(obj, nullptr, (uint8_t)arg);
+        c.eq32(eo, em, "EAX = flags dword");
+        sc.compare(c, "post-state");
+    }
+}

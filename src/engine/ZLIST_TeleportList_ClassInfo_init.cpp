@@ -1,0 +1,26 @@
+// ZLIST_TeleportList_ClassInfo_init -- 0x004AFB40 -- startup function that fills in the static ZLIST_TeleportList ClassInfo object (0x006AD5F0).
+//
+//   uint32_t __cdecl ZLIST_TeleportList_ClassInfo_init(void);   // no this, no arguments, plain RET; ECX/EDX at entry are not used
+//
+// It only forwards to the ClassInfo constructor 0x00447B50 (__thiscall, ECX = the ClassInfo object, 13 stack dwords, RET 52):
+//   (name "ZLIST_TeleportList" 0x00689DB8, 0x7E, 0, short name "TeleportList" 0x00689DCC, parent name "ZLIST" 0x00685398, 0, 0x15,
+//    then a 16-byte block passed BY VALUE = {0x00447B40, 0, 0, 0} (the original builds it on its stack with `sub esp,0x10` and four MOVs, EDI = its base),
+//    then 0, create function 0x004AFC60).
+// The block is four ordinary stack dwords for the callee, so it is passed as four dword arguments here (the callee pops all 52 bytes either way).
+// EAX at the RET is the result of that constructor call (the original leaves it untouched; ESI/EDI are restored), so it is returned here.
+// Written as a __fastcall with two dummy register parameters so it fits the hook stub; the original reads neither.
+// Verified in the function lab (tests/lab/ZLIST_TeleportList_ClassInfo_init.cpp).
+#include <cstdint>
+#include "h2/mem.h"
+#include "h2/vcall.h"
+
+namespace h2::impl {
+
+uint32_t __fastcall ZLIST_TeleportList_ClassInfo_init(void* /*ecx*/, void* /*edx*/) {
+    return h2::callThis<uint32_t>(0x00447B50, reinterpret_cast<const void*>(0x006AD5F0u),
+                                  0x00689DB8u, 0x7Eu, 0u, 0x00689DCCu, 0x00685398u, 0u, 0x15u,
+                                  0x00447B40u, 0u, 0u, 0u,
+                                  0u, 0x004AFC60u);
+}
+
+} // namespace h2::impl

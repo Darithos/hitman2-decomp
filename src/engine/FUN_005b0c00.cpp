@@ -1,0 +1,18 @@
+// FUN_005b0c00 -- 0x005B0C00 -- thin wrapper: forward (a1, 2, a2, a3) to the 4-argument method 0x005B10B0 (SetVal family) on the same object. A slot of the CCom family
+// (vtables 0x0063B2C0 / 0x0063B380 / 0x0065F270, only data references).
+//
+//   uint32_t __thiscall FUN_005b0c00(void* this, uint32_t a1, uint32_t a2, uint32_t a3);     // RET 0xC
+//
+// The original never touches ECX: the caller's ECX (this) goes straight through to the callee. Pushes: a3, a2, 2, a1 -> callee(this, a1, 2, a2, a3), callee RET 0x10.
+// EAX AT THE RET: the callee's result, untouched (the callee ends in a virtual call whose EAX at the call is its own value, so the entry EAX never matters).
+// Verified in the function lab (tests/lab/FUN_005b0c00.cpp). Not hooked into the game.
+#include <cstdint>
+#include "h2/vcall.h"
+
+namespace h2::impl {
+
+uint32_t __fastcall FUN_005b0c00(void* self, void* /*edx*/, uint32_t a1, uint32_t a2, uint32_t a3) {
+    return h2::callThis<uint32_t>(0x005B10B0, self, a1, 2u, a2, a3);
+}
+
+} // namespace h2::impl

@@ -1,0 +1,60 @@
+{
+  "_comment": "Hand-verified field layouts. Offsets are from the start of the object; structs are packed (no alignment). Names are the game's own property names (from the schema strings embedded in the exe). Evidence key: R=read from the scene property stream by the class's vf110 reader (stream order = schema order), C=copied by vf111, G=getter returns it, S=schema order/type, K=constructor initialises it, T=runtime trace. Confidence 'high' = at least two independent kinds of evidence.",
+
+  "ZItemTemplateAmmo": {
+    "type_id": "0x1007D5",
+    "runtime_notes": "vf110 reads the property stream: ProjectilesPerMagazine, NearDamage, FarDamage, Type, Projectile, Cartridge, then ProjPerShot (optional: absent => 1, matching the schema default).",
+    "fields": [
+      {"off": "0x7C", "name": "ProjectilesPerMagazine","type": "int",   "confidence": "high", "evidence": "R: first int read by vf110 (schema order; schema default 10); C: copied by vf111; G: vf192 returns it"},
+      {"off": "0x80", "name": "ProjPerShot",           "type": "int",   "confidence": "high", "evidence": "R: LAST optional int read by vf110, defaults to 1 when absent (matches schema default 1); G: vf193 returns it, called exactly once per shot (T)"},
+      {"off": "0x84", "name": "NearDamage",            "type": "float", "confidence": "high", "evidence": "R; C; G: vf194 returns it as float"},
+      {"off": "0x88", "name": "FarDamage",             "type": "float", "confidence": "high", "evidence": "R; C; G: vf195 returns it as float"},
+      {"off": "0x8C", "name": "Type",                  "type": "int",   "confidence": "high", "evidence": "R; C; G: vf196 returns it; vf197 tests Type > 4. enum {NONE,DART,PISTOL,SMG,556,762,MG,MAGNUM,SNIPER,SHOTGUN,50,22,DOSAGE}"},
+      {"off": "0x90", "name": "Projectile",            "type": "uint",  "confidence": "high", "evidence": "R; C; G: vf198 resolves it with GeomRefToPtr; vf200 builds pooled instances from it, once per shot (T)"},
+      {"off": "0x94", "name": "Cartridge",             "type": "uint",  "confidence": "high", "evidence": "R; C; G: vf199 resolves it with GeomRefToPtr; vf201 builds pooled instances from it, once per shot (T)"},
+      {"off": "0x98", "name": "ProjectilePool",        "type": "void *","confidence": "medium", "evidence": "vf200: ring buffer of spawned projectiles (array pointer)"},
+      {"off": "0x9C", "name": "ProjectilePoolSize",    "type": "int",   "confidence": "medium", "evidence": "vf200: wrap-around limit"},
+      {"off": "0xA0", "name": "ProjectilePoolNext",    "type": "int",   "confidence": "medium", "evidence": "vf200: cursor"},
+      {"off": "0xA4", "name": "CartridgePool",         "type": "void *","confidence": "medium", "evidence": "vf201: ring buffer of spawned cartridges"},
+      {"off": "0xA8", "name": "CartridgePoolSize",     "type": "int",   "confidence": "medium", "evidence": "vf201"},
+      {"off": "0xAC", "name": "CartridgePoolNext",     "type": "int",   "confidence": "medium", "evidence": "vf201"}
+    ]
+  },
+
+  "ZItemTemplateWeapon": {
+    "type_id": "0x1007D4",
+    "runtime_notes": "UNIT CONVERSIONS done by the vf110 reader after loading: ShotsPerMinute is stored as SECONDS PER SHOT (60 / value); MuzzleVelocity, NearRange and FarRange are multiplied by 100 (metres -> centimetres). So the in-memory number is not the number in the scene file.",
+    "fields": [
+      {"off": "0x84", "name": "SoundPull",          "type": "uint",  "confidence": "high", "evidence": "vf110 stores the SoundSet lookup of the suffix 'Pull' here"},
+      {"off": "0x88", "name": "SoundHolster",       "type": "uint",  "confidence": "high", "evidence": "vf110 sound lookup 'Holster'"},
+      {"off": "0x8C", "name": "SoundShot",          "type": "uint",  "confidence": "high", "evidence": "vf110 sound lookup 'Shot'"},
+      {"off": "0x90", "name": "SoundEmpty",         "type": "uint",  "confidence": "high", "evidence": "vf110 sound lookup 'Empty'"},
+      {"off": "0x94", "name": "SoundChamber",       "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'Chamber'; G: vf217 returns it, called only during reload (T)"},
+      {"off": "0x98", "name": "SoundClipIn",        "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'ClipIn'; G: vf218; reload only (T)"},
+      {"off": "0x9C", "name": "SoundClipOut",       "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'ClipOut'; G: vf219; reload only (T)"},
+      {"off": "0xA0", "name": "SoundOpen",          "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'Open'; G: vf220; reload only (T)"},
+      {"off": "0xA4", "name": "SoundClose",         "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'Close'; G: vf221; reload only (T)"},
+      {"off": "0xA8", "name": "SoundLoad",          "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'Load'; G: vf222; reload only (T)"},
+      {"off": "0xAC", "name": "SoundHammerBack",    "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'HammerBack'; G: vf223; reload only (T)"},
+      {"off": "0xB0", "name": "SoundChamberClick",  "type": "uint",  "confidence": "high", "evidence": "vf110 lookup 'ChamberClick'; G: vf224; reload only (T)"},
+      {"off": "0xB4", "name": "Operation",          "type": "int",   "confidence": "high", "evidence": "R: first property read by vf110; C; S: enumbits Manual/Semiauto/Fullauto/Fullauto3"},
+      {"off": "0xB8", "name": "Type",               "type": "int",   "confidence": "high", "evidence": "R; C; S: enum Pistol,Revolver,SubMachineGun,MachineGun,Rifle,PumpGun,ShotGun,RocketLauncher,Knife,Piano,Other,Grenade"},
+      {"off": "0xBC", "name": "AmmoTemplates",      "type": "void *","confidence": "high", "evidence": "R: table read; C: copied element by element; G: vf200(index) resolves entries; S: ZGEOMREFTAB (4-byte pointer)"},
+      {"off": "0xC0", "name": "ShotsPerMagazine",   "type": "int",   "confidence": "high", "evidence": "R (optional); C; G: vf205 returns it, called 10x on draw (T)"},
+      {"off": "0xC4", "name": "MuzzleVelocity",     "type": "float", "confidence": "high", "evidence": "R, then multiplied by 100 (m/s -> cm/s); C; G: vf201 float getter"},
+      {"off": "0xC8", "name": "Precision",          "type": "float", "confidence": "high", "evidence": "R; C; S (degrees)"},
+      {"off": "0xCC", "name": "NearRange",          "type": "float", "confidence": "high", "evidence": "R, then multiplied by 100 (m -> cm); C; G: vf202"},
+      {"off": "0xD0", "name": "FarRange",           "type": "float", "confidence": "high", "evidence": "R, then multiplied by 100 (m -> cm); C; G: vf203"},
+      {"off": "0xD4", "name": "DamageMul",          "type": "float", "confidence": "high", "evidence": "R; C; G: vf207"},
+      {"off": "0xD8", "name": "Impact",             "type": "float", "confidence": "high", "evidence": "R; C; G: vf208"},
+      {"off": "0xDC", "name": "ShotsPerMinute",     "type": "float", "confidence": "high", "evidence": "R, then replaced by 60/value, i.e. SECONDS PER SHOT in memory; C; G: vf198, read exactly once per shot (T)"},
+      {"off": "0xE0", "name": "CanFireProjectiles", "type": "bool",  "confidence": "high", "evidence": "R; C; G: vf194 (1-byte getter)"},
+      {"off": "0xE1", "name": "CanHoldMagazines",   "type": "bool",  "confidence": "high", "evidence": "R; C; G: vf193; K"},
+      {"off": "0xE2", "name": "Scope",              "type": "bool",  "confidence": "high", "evidence": "R; C; G: vf195; K"},
+      {"off": "0xE3", "name": "WeaponParts",        "type": "void *","confidence": "high", "evidence": "R (optional, tag 9: table); K: ctor initialises it; S: ZGEOMREFTAB"},
+      {"off": "0xE7", "name": "WeaponFlash",        "type": "uint",  "confidence": "high", "evidence": "R (optional, tag 8: ref); K; S: ZGEOMREF"},
+      {"off": "0xEB", "name": "SoundSet",           "type": "uint",  "confidence": "high", "evidence": "R (optional, tag 0xB: sndsetref); the sound lookups at 0x84..0xB0 are made from it"},
+      {"off": "0xEF", "name": "PitchChange",        "type": "int",   "confidence": "high", "evidence": "R (optional); C; G: vf199 returns it, called once per shot (T); K"}
+    ]
+  }
+}

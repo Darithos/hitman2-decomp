@@ -1,0 +1,61 @@
+Hitman 2 SA console commands, recovered from the exe
+
+  cmd    = action, takes an optional string argument
+  var    = value; '<name> <number>' sets it (stored as a float), '<name>' alone prints it
+
+  live:N = the variable is read in N places, so the feature is wired up
+  DEAD   = registered but NOTHING reads it - compiled out of retail, accepts input and does nothing
+  member = variable is an object member, not a global, so refs cannot be counted this way
+           (fuzzyplot/fuzzygraph were checked by hand: no float read anywhere - also dead)
+
+  the built-in 'commands' listing is broken in this build: its Execute at 0x5B3A20 fetches a
+  list pointer via [eax+0x10] and returns immediately when it is null, before printing anything.
+
+actionshow                 var   member   When set, all actions which are activated at a given frame is  @0x407a7a
+calls                      var   member   1=ClassFrameUpdate 2=EventsFrameUpdate 1=ClassTimeUpdate 3=Eve @0x4247cd
+cam_coli_check_dynamic     var2  member   Colision against dynamic objects                               @0x499fb4
+cam_coli_check_static      var2  member   Colision against static objects                                @0x499ffb
+cam_coli_enable            var2  member   Coli Line is enabled                                           @0x49a042
+cam_coli_len               var   member   Length of line                                                 @0x49a08f
+Cams                       cmd   -        Prints list of registered cameras                              @0x420ee6
+d_boneson                  var   DEAD                                                                    @0x4e3d96
+d_DebugKeys                var   live:1   When set, additional debugging keys are enabled (dynamics and  @0x4d8b66
+Dir                        cmd   -        Prints the entire scene tree                                   @0x421201
+DirClip                    cmd   -        Prints the entire CLIP tree                                    @0x4212b0
+disableCUI                 cmd   -        Hides CUI                                                      @0x421411
+DisplayName                var   member   When set, the name of the object under the mouse is displayed  @0x49ab26
+Dump                       cmd   -                                                                       @0x421306
+dumpeventmem               cmd   -        Dumps memory usage for each type of event used in the scene    @0x421575
+dumpframeupdate            cmd   -        Dumps frame update list                                        @0x4215ce
+dumpgeommem                cmd   -        Dumps memory usage for each type of geom used in the scene     @0x42151c
+DumpNifLib                 cmd   -        DumpNifLib: Dumps NIF Library to specified file location. USAG @0x5d4a7d
+dumptrees                  cmd   -        Dumps information about all the octrees and quadtrees          @0x4214c3
+dumpusedresources          cmd   -        Dumps used resources list                                      @0x421627
+enableCUI                  cmd   -        Unhides CUI                                                    @0x42146a
+fuzzygraph                 var2  member   display fuzzy values for hitman as graphics                    @0x5036a1
+fuzzyplot                  var   member   display fuzzy values for hitman                                @0x503655
+Globals                    cmd   -        Prints list of all entries in global COM                       @0x4210a3
+God                        var   live:6   When set, Hero is immortal                                     @0x45b5af
+gravity                    var   live:2                                                                  @0x4e3de6
+Hira                       cmd   -                                                                       @0x4211a8
+HiraClip                   cmd   -                                                                       @0x421257
+InfAmmo                    cmd   -        Gives Hero infinite ammo                                       @0x42135f
+Invisible                  var   live:1   When set, enemies can not see Hero                             @0x48db67
+KillScript                 cmd   -        Stops a script                                                 @0x420f42
+Msg                        cmd   -                                                                       @0x421152
+PlayerCollisionInfo        var   DEAD     When set, Hero displays collision ibfo                         @0x45b5fc
+Reload                     cmd   -        Reloads current scene                                          @0x420ff4
+ReloadScripts              cmd   -        Reloads and recompiles all scripts                             @0x420f9b
+ScriptStatus               cmd   -                                                                       @0x42104a
+Show2d                     var   member   When clear, all 2d objects are hidden                          @0x4bc965
+Show_Visible               var   live:4   When set vision is displayed as lines. Green can see - red can @0x48dbb5
+Show_Visible_Light         var   live:1   When set light intensit perceived is displayed on screen.      @0x48dc03
+ShowHeroRoom               var2  member   When enabled, the name of the Hero's parent room is displayed  @0x45b68e
+sound_displaystatus        var   member   Display sound engine status                                    @0x5ed875
+sound_envdef               var   member   enables environment defenition                                 @0x5eaf6d
+sound_setmidideviceid      var   member   sets the midi device id                                        @0x5eafb8
+TLO_ScriptPlot             var   DEAD     Display script status above actors' heads                      @0x463a2f
+TLO_Show_Path              var   live:6   Draws lines for Actors' movement and ground detection          @0x4639e1
+XpressQuit                 cmd   -        Fast shutdown                                                  @0x4213b8
+ZDefines                   cmd   -        Prints a list of all entries in scene COM                      @0x4210fc
+# 47 console commands  (DEAD = registered but nothing reads it)

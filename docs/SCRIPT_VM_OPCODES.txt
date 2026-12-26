@@ -1,0 +1,1043 @@
+; opcodes.txt: the map of the script VM 0x005D7B20. Every one of the 158 table entries (0x00..0x9D) and the
+; default (> 0x9D) is driven by tests/lab/FUN_005d7b20.cpp (blocks _p1.._p8); the per-opcode test set-up is K_Fix() in that file.
+; Sub-tables (indices 1/3/5 of the twelve 7-entry tables are unreachable: index = opcode - group base
+;   and only the even opcodes of a group reach it; the `ja` defaults are unreachable for the same reason).
+
+; opcode map of the script VM 0x005D7B20
+; the opcode byte is read at [ctx+0x94] (EBP = &ctx->0x94, the cursor is advanced past the opcode before dispatch);
+; stream readers (ECX = EBP = &cursor): rd16(k) = 0x005E6E20: AX = word [cursor+k] (AH bit 7 = variable reference);
+;   rd32@(k) = 0x005E6E30 dword [cursor+k]; rd32 = 0x005E6E40 dword [cursor]; rdf = 0x005E6E50 / rdf@(k) = 0x005E6E60 float -> ST0;
+;   var(w) = 0x005E79E0 (ECX = ctx): the 8-byte value record of the variable word w (bit 14: local = ctx->0x2A[ctx->0x98 + (short)w],
+;   else global = ctx->0x1E[~(w|0x4000) & 0xFFFF]); value stack: ctx+0x2A base / ctx+0x32 count (records: dword, type byte +4:
+;   0 none, 1 int, 2 float, 3 string?, 4 object ref (vf9 +0x24 addref / vf10 +0x28 release)); push1/push2/push3 = 0x005DCED0 /
+;   0x005DCEF0 / 0x005DCEB0 (ECX = &ctx->0x2A), pop32 = 0x005DCFF0, popf = 0x005DD010.
+; ends: loop = back to 0x005D7C10; exit = to 0x005DBA3F (the loop exit: script yields / ends); ret = the RET 4.
+
+target 0x005D7C10  opcodes 0x00
+   meaning: READ nop (0x00): straight back to the loop head
+   driven (final24 counter run, original only): 00:61
+   0 instructions 0x005D7C10..0x005D7C10, ends: loop
+
+target 0x005D7C96  opcodes 0x2B 0x95
+   meaning: READ push int constant: rd32 at the cursor -> new value record (type 1), cursor += 4
+   driven (final24 counter run, original only): 2B:78 95:127
+   11 instructions 0x005D7C96..0x005D7CB4, ends: loop
+   calls: rd32
+   ctx fields: +0x2A +0x32
+   stream advances: 4
+
+target 0x005D7CB9  opcodes 0x4C
+   meaning: READ return: pop the call stack (ctx+0x36 / count ctx+0x3E) into the cursor
+   driven (final24 counter run, original only): 4C:86
+   9 instructions 0x005D7CB9..0x005D7CD0, ends: loop
+   ctx fields: +0x36 +0x3E
+   cursor stores: edx
+
+target 0x005D7CD5  opcodes 0x01
+   meaning: READ ++ref: word operand; variable: type 0 -> int 1, type 1 -> +1, else null handler; data: [ctx->0x8C + w] += 1
+   driven (final24 counter run, original only): 01:56
+   32 instructions 0x005D7CD5..0x005D7D3B, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x8C
+   stream advances: 2 2 2
+
+target 0x005D7D40  opcodes 0x02
+   meaning: READ --ref (same shape as 0x01)
+   driven (final24 counter run, original only): 02:64
+   32 instructions 0x005D7D40..0x005D7DA6, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x8C
+   stream advances: 2 2 2
+
+target 0x005D7DAB  opcodes 0x03
+   meaning: READ logical not of the popped value (int: == 0, float: == 0.0 via fcomp 0.0; else handler) -> int record
+   driven (final24 counter run, original only): 03:80
+   62 instructions 0x005D7DAB..0x005D7E5D, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32
+
+target 0x005D7E62  opcodes 0x04
+   meaning: READ logical and/or family of two popped ints (zero tests) -> int record
+   driven (final24 counter run, original only): 04:75
+   42 instructions 0x005D7E62..0x005D7ED8, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D7EDD  opcodes 0x05
+   meaning: READ logical (both zero) of two popped ints -> int record
+   driven (final24 counter run, original only): 05:70
+   42 instructions 0x005D7EDD..0x005D7F53, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D7F58  opcodes 0x06
+   meaning: READ float logical: top-1 vs 0.0, then the popped value vs 0.0 -> int record
+   driven (final24 counter run, original only): 06:71
+   47 instructions 0x005D7F3C..0x005D7FC7, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D7FCC  opcodes 0x07
+   meaning: SUMMARY logical op of two popped values (005820D0 copy) -> int record
+   driven (final24 counter run, original only): 07:84
+   48 instructions 0x005D7EA9..0x005D8030, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8035  opcodes 0x08
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 08:73
+   25 instructions 0x005D8035..0x005D8078, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D807D  opcodes 0x09
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 09:109
+   32 instructions 0x005D807D..0x005D80D3, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D80D8  opcodes 0x0A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 0A:74
+   32 instructions 0x005D80D8..0x005D812E, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8133  opcodes 0x0B
+   meaning: READ int negate of the popped value -> int record
+   driven (final24 counter run, original only): 0B:84
+   17 instructions 0x005D8133..0x005D815D, ends: loop
+   ctx fields: +0x2A +0x32
+
+target 0x005D8162  opcodes 0x0C
+   meaning: READ float negate (fchs) of the popped value -> float record
+   driven (final24 counter run, original only): 0C:83
+   16 instructions 0x005D8162..0x005D818B, ends: loop
+   ctx fields: +0x2A +0x32
+
+target 0x005D8190  opcodes 0x0D
+   meaning: READ fuzzy not: 1 - clamp(x, 0, 1) of the popped float (compares with 1.0 and 0.0)
+   driven (final24 counter run, original only): 0D:73
+   40 instructions 0x005D8190..0x005D820C, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8211  opcodes 0x0E
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 0E:64
+   33 instructions 0x005D8211..0x005D826A, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D826F  opcodes 0x0F
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 0F:74
+   32 instructions 0x005D826F..0x005D82C5, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D82CA  opcodes 0x10
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 10:71
+   31 instructions 0x005D82CA..0x005D831F, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8324  opcodes 0x11
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 11:73
+   32 instructions 0x005D8324..0x005D837A, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D837F  opcodes 0x12
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 12:87
+   33 instructions 0x005D837F..0x005D83D8, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D83DD  opcodes 0x13
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 13:80
+   31 instructions 0x005D83DD..0x005D8432, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8437  opcodes 0x14
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 14:73
+   31 instructions 0x005D8437..0x005D848C, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8491  opcodes 0x15
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 15:69
+   32 instructions 0x005D8491..0x005D84E6, ends: loop
+   calls: 005820D0
+   virtual: vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D84EB  opcodes 0x16 0x18 0x1A 0x1C
+   meaning: READ float op-assign with a float immediate (rdf@): opcode - 0x16 = 0/2/4/6 selects the op (two 7-entry tables: variable / data)
+   driven (final24 counter run, original only): 16:87 18:89 1A:73 1C:88
+   135 instructions 0x005D84EB..0x005D86CA, ends: loop; sub-tables 0x005DBD00[ebx] 0x005DBD1C[ebx]
+   calls: rd16 rdf@ var rdf@ var rdf@ var rdf@ var rdf@ rdf@ rdf@ rdf@
+   null-handler sites (call eax): 2
+   ctx fields: +0x8C
+   stream advances: 6 6 6 6 6
+   cursor stores: eax eax eax eax
+
+target 0x005D86CF  opcodes 0x17 0x19 0x1B 0x1D
+   meaning: READ int op-assign with an int immediate (rd32@): + - * / (idiv by the immediate) on a variable / data dword
+   driven (final24 counter run, original only): 17:82 19:76 1B:100 1D:83
+   133 instructions 0x005D86CF..0x005D887B, ends: loop; sub-tables 0x005DBD38[ebx] 0x005DBD54[eax]
+   calls: rd16 rd32@ var rd32@ var rd32@ var rd32@ var rd32@ rd32@ rd32@ rd32@
+   null-handler sites (call eax): 2
+   ctx fields: +0x8C
+   stream advances: 6 6 6 6 6 6 6 6 6 6
+
+target 0x005D8880  opcodes 0x1E 0x20 0x22 0x24
+   meaning: READ int op-assign through a popped reference word: + - * / by the rd32 immediate (two 7-entry tables: variable / data)
+   driven (final24 counter run, original only): 1E:73 20:100 22:90 24:78
+   137 instructions 0x005D8880..0x005D8A37, ends: loop; sub-tables 0x005DBD70[ebx] 0x005DBD8C[ebx]
+   calls: rd32@ var rd32@ var rd32@ var rd32@ var rd32@ rd32@ rd32@ rd32@
+   null-handler sites (call eax): 2
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 4 4 4 4 4 4 4 4 4 4
+
+target 0x005D8A3C  opcodes 0x1F 0x21 0x23 0x25
+   meaning: READ float op-assign through a popped reference word with a float immediate
+   driven (final24 counter run, original only): 1F:92 21:80 23:85 25:71
+   140 instructions 0x005D8A3C..0x005D8C29, ends: loop; sub-tables 0x005DBDA8[ebx] 0x005DBDC4[ebx]
+   calls: rdf@ var rdf@ var rdf@ var rdf@ var rdf@ rdf@ rdf@ rdf@
+   null-handler sites (call eax): 2
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 4 4 4 4 4
+   cursor stores: eax eax eax eax
+
+target 0x005D8C2E  opcodes 0x26
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 26:71
+   42 instructions 0x005D8C2E..0x005D8CA5, ends: loop
+   calls: 005820D0
+   virtual: vf10 vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8CAA  opcodes 0x27
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 27:70
+   44 instructions 0x005D8C8A..0x005D8D09, ends: loop
+   calls: 005820D0
+   virtual: vf10 vf10
+   ctx fields: +0x2A +0x32
+
+target 0x005D8D0E  opcodes 0x28
+   meaning: READ min/max-like assign: stream float at +2 vs the referenced float (fcomp, test ah,0x41)
+   driven (final24 counter run, original only): 28:105
+   45 instructions 0x005D8D0E..0x005D8D9C, ends: loop
+   calls: rd16 var rdf@ rdf@ var rdf@ rdf@
+   ctx fields: +0x8C
+   stream advances: 6 6
+
+target 0x005D8DA1  opcodes 0x29
+   meaning: READ the other compare-assign of the 0x28 pair (test ah,5): stores the stream float through ctx->0x8C + word (also for a VARIABLE word: an original quirk, 0x005D8DE3)
+   driven (final24 counter run, original only): 29:76
+   45 instructions 0x005D8D86..0x005D8E10, ends: loop
+   calls: rdf@ rd16 var rdf@ rdf@ rdf@
+   ctx fields: +0x8C
+   stream advances: 6
+   cursor stores: eax
+
+target 0x005D8E15  opcodes 0x2A
+   meaning: READ push float constant (rdf at the cursor) -> float record, cursor += 4
+   driven (final24 counter run, original only): 2A:89
+   11 instructions 0x005D8E15..0x005D8E33, ends: loop
+   calls: rdf
+   ctx fields: +0x2A +0x32
+   stream advances: 4
+
+target 0x005D8E38  opcodes 0x2C
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 2C:69
+   26 instructions 0x005D8E38..0x005D8E7C, ends: loop
+   calls: var
+   ctx fields: +0x2A +0x32 +0x8C
+
+target 0x005D8E81  opcodes 0x2D
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 2D:75
+   26 instructions 0x005D8E81..0x005D8EC5, ends: loop
+   calls: var
+   ctx fields: +0x2A +0x32 +0x8C
+
+target 0x005D8ECA  opcodes 0x2E
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 2E:72
+   22 instructions 0x005D8ECA..0x005D8F04, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2
+
+target 0x005D8F09  opcodes 0x82
+   meaning: READ push variable (copy, capacity check ctx+0x2E -> handler) / push data dword as an object (0x00569060)
+   driven (final24 counter run, original only): 82:107
+   40 instructions 0x005D8F09..0x005D8F78, ends: loop
+   calls: rd16 var 005820D0 00569060
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x2E +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D8F7D  opcodes 0x2F 0x88
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 2F:72 88:138
+   22 instructions 0x005D8F7D..0x005D8FB7, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2
+
+target 0x005D8FBC  opcodes 0x30
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 30:81
+   23 instructions 0x005D8FBC..0x005D8FFF, ends: loop
+   calls: rd16 var 005A145C
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2
+
+target 0x005D9001  opcodes 0x31
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 31:70
+   23 instructions 0x005D9001..0x005D903E, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2
+
+target 0x005D9043  opcodes 0x32
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 32:79
+   37 instructions 0x005D9043..0x005D9233, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2
+   cursor stores: eax
+
+target 0x005D9099  opcodes 0x33
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 33:77
+   38 instructions 0x005D9099..0x005D9105, ends: loop
+   calls: rd16 var 00567360
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D910A  opcodes 0x34
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 34:89
+   42 instructions 0x005D910A..0x005D9191, ends: loop
+   calls: rd16 var 00567360 005A145C 005A145C
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D9196  opcodes 0x35
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 35:83
+   52 instructions 0x005D9196..0x005D9233, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+   cursor stores: eax
+
+target 0x005D9238  opcodes 0x36
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 36:59
+   50 instructions 0x005D9238..0x005D92DC, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+   cursor stores: eax eax
+
+target 0x005D92E1  opcodes 0x37
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 37:74
+   50 instructions 0x005D92E1..0x005D9376, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2 2 2
+
+target 0x005D937B  opcodes 0x38
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 38:83
+   51 instructions 0x005D937B..0x005D9421, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+   cursor stores: eax eax
+
+target 0x005D9426  opcodes 0x39
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 39:89
+   51 instructions 0x005D9426..0x005D94BE, ends: loop
+   calls: rd16 var
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2 2 2
+
+target 0x005D94C3  opcodes 0x3A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3A:82
+   40 instructions 0x005D94C3..0x005D9539, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   cursor stores: eax eax
+
+target 0x005D953E  opcodes 0x3B
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3B:82
+   35 instructions 0x005D953E..0x005D959F, ends: loop
+   calls: rd16 var
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D95A4  opcodes 0x3C
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3C:81
+   45 instructions 0x005D95A4..0x005D962E, ends: loop
+   calls: 005820D0 rd16 var 005D7AD0
+   virtual: vf10
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D9633  opcodes 0x3D
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3D:85
+   46 instructions 0x005D9621..0x005D96A6, ends: loop
+   calls: 005D7AD0 005820D0 rd16 var
+   virtual: vf10
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D96AB  opcodes 0x3E
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3E:80
+   52 instructions 0x005D96AB..0x005D97C6, ends: loop
+   calls: 005820D0 rd16 var var
+   virtual: vf10
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2 2
+
+target 0x005D974A  opcodes 0x3F
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 3F:75
+   51 instructions 0x005D9700..0x005D97C6, ends: loop
+   calls: var 005820D0 rd16 var
+   virtual: vf10
+   ctx fields: +0x2A +0x32 +0x8C
+   stream advances: 2 2
+
+target 0x005D97CB  opcodes 0x40 0x42 0x44 0x46
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 40:92 42:85 44:84 46:85
+   129 instructions 0x005D9621..0x005D995E, ends: loop; sub-tables 0x005DBDE0[ebx] 0x005DBDFC[ebx]
+   calls: 005D7AD0 005820D0 var var var var
+   virtual: vf10
+   null-handler sites (call eax): 2
+   ctx fields: +0x2A +0x32 +0x8C
+
+target 0x005D9963  opcodes 0x41 0x43 0x45 0x47
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 41:82 43:61 45:93 47:76
+   136 instructions 0x005D9621..0x005D9B2A, ends: loop; sub-tables 0x005DBE18[eax] 0x005DBE34[eax]
+   calls: 005D7AD0 005820D0 var id var 005DC480 id var 005DC4E0 id var 005DC550 id id id id id
+   virtual: vf10
+   null-handler sites (call eax): 1
+   ctx fields: +0x2A +0x32 +0x8C
+
+target 0x005D9B2F  opcodes 0x48
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 48:83
+   47 instructions 0x005D9B2F..0x005D9BCC, ends: loop
+   calls: 005DD030 pop32 var id id id var 005DC580 id id
+   ctx fields: +0x2A +0x8C
+
+target 0x005D9BD1  opcodes 0x49
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 49:72
+   47 instructions 0x005D9BD1..0x005D9C6E, ends: loop
+   calls: 005DD030 pop32 var id id id var 005DC580 id id
+   ctx fields: +0x2A +0x8C
+
+target 0x005D9C73  opcodes 0x4B
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 4B:78
+   12 instructions 0x005D9C73..0x005D9C92, ends: loop
+   calls: push3 rd16 005DD8F0
+   ctx fields: +0x36
+   cursor stores: eax
+
+target 0x005D9C97  opcodes 0x4D
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 4D:94
+   10 instructions 0x005D9C97..0x005D9CBD, ends: loop
+   calls: rd32 005DD0C0
+   ctx fields: +0x2A
+   stream advances: 4
+
+target 0x005D9CC2  opcodes 0x4F
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 4F:74
+   25 instructions 0x005D9CC2..0x005D9D50, ends: loop
+   calls: rd32@ pop32 005DD090 id rd32 005E7880
+   ctx fields: +0x2A
+   stream advances: 8
+   cursor stores: eax
+
+target 0x005D9D07  opcodes 0x50
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 50:83
+   25 instructions 0x005D9D07..0x005D9D50, ends: loop
+   calls: rd32@ pop32 005DD090 id rd32 005E7880
+   ctx fields: +0x2A
+   stream advances: 8
+   cursor stores: eax
+
+target 0x005D9D55  opcodes 0x51
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 51:115
+   14 instructions 0x005D9D55..0x005D9D81, ends: loop
+   calls: pop32 rd32 005E7880
+   ctx fields: +0x2A
+   stream advances: 4
+   cursor stores: eax
+
+target 0x005D9D7C  opcodes 0x7C
+   meaning: READ stop (0x7C): byte [esp+0x27] := 1 (used by the test as the stop opcode)
+   driven (final24 counter run, original only): 7C:1073
+   2 instructions 0x005D9D7C..0x005D9D81, ends: loop
+
+target 0x005D9D86  opcodes 0x52
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 52:116
+   12 instructions 0x005D9D86..0x005D9DBB, ends: loop
+   calls: rd32 005E6620 005DD3F0
+   stream advances: 4
+
+target 0x005D9D90  opcodes 0x53
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 53:98
+   13 instructions 0x005D9D90..0x005D9DBB, ends: loop
+   calls: rd32 005E6620 005DD3F0
+   ctx fields: +0x8C
+   stream advances: 4
+
+target 0x005D9DC0  opcodes 0x54
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 54:107
+   15 instructions 0x005D9DC0..0x005D9DEF, ends: loop
+   calls: rd16 005DD310 005E6620 005DD3F0
+   ctx fields: +0x84
+   stream advances: 2
+
+target 0x005D9DF4  opcodes 0x55
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 55:91
+   24 instructions 0x005D9DF4..0x005D9E49, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005D9E4E  opcodes 0x56
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 56:85
+   24 instructions 0x005D9E4E..0x005D9EA3, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005D9EA8  opcodes 0x57
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 57:86
+   24 instructions 0x005D9EA8..0x005D9EFD, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005D9F02  opcodes 0x58
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 58:90
+   24 instructions 0x005D9F02..0x005D9F57, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005D9F5C  opcodes 0x59
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 59:85
+   24 instructions 0x005D9F5C..0x005D9FB1, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005D9FB6  opcodes 0x5A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5A:85
+   24 instructions 0x005D9FB6..0x005DA00B, ends: loop
+   calls: 005DD030 id pop32 push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA010  opcodes 0x5B
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5B:90
+   26 instructions 0x005DA010..0x005DA06A, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA06F  opcodes 0x5C
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5C:81
+   26 instructions 0x005DA06F..0x005DA0C9, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA0CE  opcodes 0x5D
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5D:80
+   26 instructions 0x005DA0CE..0x005DA128, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA12D  opcodes 0x5E
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5E:72
+   26 instructions 0x005DA12D..0x005DA18A, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA18F  opcodes 0x5F
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 5F:81
+   26 instructions 0x005DA18F..0x005DA1EF, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA1F4  opcodes 0x60
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 60:91
+   26 instructions 0x005DA1F4..0x005DA254, ends: loop
+   calls: 005DD030 id popf push1 push1
+   ctx fields: +0x2A
+
+target 0x005DA259  opcodes 0x61
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 61:69
+   23 instructions 0x005DA259..0x005DA2AB, ends: loop
+   calls: pop32 rd32 var 005DC560
+   ctx fields: +0x2A +0x8C
+   stream advances: 4 4
+
+target 0x005DA2B0  opcodes 0x62
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 62:101
+   25 instructions 0x005DA2B0..0x005DA307, ends: loop
+   calls: pop32 rdf var 005DC580
+   ctx fields: +0x2A +0x8C
+   stream advances: 4
+   cursor stores: eax
+
+target 0x005DA30C  opcodes 0x63
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 63:95
+   25 instructions 0x005DA30C..0x005DA35A, ends: loop
+   calls: 005DD030 pop32 id var 005DC560
+   ctx fields: +0x2A +0x8C
+
+target 0x005DA35F  opcodes 0x64
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 64:90
+   25 instructions 0x005D9B81..0x005DA39C, ends: loop
+   calls: var 005DC580 005DD030 pop32 id
+   ctx fields: +0x2A +0x8C
+
+target 0x005DA3A1  opcodes 0x65
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 65:83
+   27 instructions 0x005DA3A1..0x005DA3FA, ends: loop
+   calls: rd16 rdf@ var 005DC580
+   ctx fields: +0x8C
+   stream advances: 6
+   cursor stores: eax
+
+target 0x005DA3FF  opcodes 0x66
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 66:94
+   25 instructions 0x005DA3FF..0x005DA453, ends: loop
+   calls: rd16 rd32@ var 005DC560
+   ctx fields: +0x8C
+   stream advances: 6 6
+
+target 0x005DA458  opcodes 0x67
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 67:88
+   58 instructions 0x005DA458..0x005DA5B4, ends: loop
+   calls: rd16 rd16 var id var 005DC580 var 005DC580 var id
+   ctx fields: +0x8C
+   stream advances: 4 4 4 4
+
+target 0x005DA4F3  opcodes 0x68
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 68:78
+   61 instructions 0x005DA4F3..0x005DA5B4, ends: loop
+   calls: rd16 rd16 var 005DC590 var 005DC560 var 005DC560 var id
+   ctx fields: +0x8C
+   stream advances: 4 4 4 4
+
+target 0x005DA5B9  opcodes 0x69
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 69:85
+   7 instructions 0x005DA5B9..0x005DA5CB, ends: loop
+   null-handler sites (call eax): 1
+
+target 0x005DA5D1  opcodes 0x6A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 6A:81
+   12 instructions 0x005DA5D1..0x005DA5FD, ends: loop
+   calls: pop32 push2
+   ctx fields: +0x2A
+   stream advances: 4
+
+target 0x005DA602  opcodes 0x6B
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 6B:81
+   24 instructions 0x005DA602..0x005DA654, ends: loop
+   calls: 005DD030 005DD030 005DCF50 005DCF50 005DC060 005DC060
+   ctx fields: +0x2A
+
+target 0x005DA659  opcodes 0x6C
+   meaning: READ int switch on the popped value: rd32 count, rd32 default (-1 = none), count x (value, target) -> 0x005E7880 code address
+   driven (final24 counter run, original only): 6C:78
+   52 instructions 0x005DA659..0x005DA6F8, ends: loop
+   calls: rd32 rd32@ 005DD030 id rd32 rd32 005E7880 005E7880
+   ctx fields: +0x2A
+   cursor stores: edx edx edx eax eax
+
+target 0x005DA6FD  opcodes 0x6D
+   meaning: READ float switch (fcomp equal test) of the same shape
+   driven (final24 counter run, original only): 6D:74
+   53 instructions 0x005DA6FD..0x005DA7A0, ends: loop
+   calls: rd32 005DD030 id rdf rd32 005E7880 rd32 005E7880
+   ctx fields: +0x2A
+   cursor stores: ebx edx edx eax edx eax
+
+target 0x005DA7A5  opcodes 0x6E
+   meaning: READ wait (pop int: 0 -> state 3, else state 2 + stop); time = clock vf1 + popped float -> ctx+6 (0x005DD8B0); nested: debug print
+   driven (final24 counter run, original only): 6E:111
+   47 instructions 0x005DA7A5..0x005DA83A, ends: loop
+   calls: 005DD3F0 pop32 005DD810 005DD810 popf 005DD8B0 005DCFC0 005DCFC0 005DF570 005E79C0
+   virtual: vf1 vf9 vf3
+   ctx fields: +0x0 +0x2A
+
+target 0x005DA83F  opcodes 0x6F
+   meaning: READ wait for rd32 / time float operand; nested: debug print
+   driven (final24 counter run, original only): 6F:103
+   51 instructions 0x005DA815..0x005DA8B8, ends: loop
+   calls: 005DF570 005E79C0 005DD3F0 rd32 rdf 005DD8B0 005DD810 005DD810
+   virtual: vf9 vf3 vf1
+   ctx fields: +0x0
+   cursor stores: ebx ecx
+
+target 0x005DA8BD  opcodes 0x70
+   meaning: READ yield/stop: state 3 -> 5, else 4, stop; nested: debug print
+   driven (final24 counter run, original only): 70:96
+   24 instructions 0x005DA8BD..0x005DA90A, ends: loop
+   calls: 005DD3F0 005DD440 005DD810 005DD810 005DF570
+   virtual: vf3
+
+target 0x005DA90F  opcodes 0x71
+   meaning: READ print an inline string (cursor moves past its NUL), step count := 100,000,000
+   driven (final24 counter run, original only): 71:94
+   29 instructions 0x005DA90F..0x005DA96D, ends: loop
+   calls: 005DD3F0 005DF570
+   virtual: vf3
+   ctx fields: +0xE
+   cursor stores: edx eax
+
+target 0x005DA972  opcodes 0x72
+   meaning: READ step counter := rd32 (the loop runs that many more opcodes)
+   driven (final24 counter run, original only): 72:69
+   5 instructions 0x005DA972..0x005DA984, ends: loop
+   calls: rd32
+   stream advances: 4
+
+target 0x005DA989  opcodes 0x73
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 73:82
+   17 instructions 0x005DA989..0x005DA9BA, ends: loop
+   calls: rd32@ 005DD8E0 rd32 005E7880
+   cursor stores: eax
+
+target 0x005DA9BF  opcodes 0x74
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 74:100
+   5 instructions 0x005DA9BF..0x005DA9CD, ends: loop
+   calls: rd32
+   ctx fields: +0xA
+   stream advances: 4
+
+target 0x005DA9D2  opcodes 0x75
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 75:97
+   13 instructions 0x005D7CB0..0x005DA9F4, ends: loop
+   calls: 005DD8E0 rd32 005E7880
+   stream advances: 4
+   cursor stores: eax
+
+target 0x005DA9E2  opcodes 0x4E
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 4E:89
+   7 instructions 0x005DA9E2..0x005DA9F4, ends: loop
+   calls: rd32 005E7880
+   cursor stores: eax
+
+target 0x005DA9F9  opcodes 0x76
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 76:77
+   13 instructions 0x005DA9E2..0x005DAA09, ends: loop
+   calls: rd32 005E7880 005DD8E0
+   stream advances: 4
+   cursor stores: eax
+
+target 0x005DAA0E  opcodes 0x4A 0x77
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 4A:77 77:79
+   11 instructions 0x005DAA0E..0x005DAA2C, ends: loop
+   calls: push3 rd32 005E7880
+   ctx fields: +0x36
+   cursor stores: eax
+
+target 0x005DAA31  opcodes 0x78
+   meaning: READ return from script: call stack non-empty -> pop into the cursor; else state 1, ctx+0xA == -1 -> 0x005DD410 + stop, else 0x005E6620; nested: error print + stop
+   driven (final24 counter run, original only): 78:98
+   49 instructions 0x005DAA31..0x005DAB68, ends: loop
+   calls: 0040C960 005DD810 005DD410 005E6620 005DF570 005E8C90 005E79C0 005DD3F0 005DD410 pop32 005DD410
+   virtual: vf3
+   ctx fields: +0xA +0x36 +0x84 +0x9C
+   cursor stores: eax
+
+target 0x005DAACB  opcodes 0x79
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 79:89
+   16 instructions 0x005DAACB..0x005DAAF9, ends: loop
+   calls: rd32@ 005DD8E0 rd32 005E6590
+
+target 0x005DAAFE  opcodes 0x7A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 7A:91
+   23 instructions 0x005DAAFE..0x005DAB46, ends: loop
+   calls: rd32@ 005DD8E0 rd16 005DD310 005E65E0
+   ctx fields: +0x84
+
+target 0x005DAB4B  opcodes 0x7B
+   meaning: READ stop with 0x005DD410 (on ctx+0x9C when nested)
+   driven (final24 counter run, original only): 7B:116
+   9 instructions 0x005DAB4B..0x005DAB68, ends: loop
+   calls: 005DD3F0 005DD410
+   ctx fields: +0x9C
+
+target 0x005DAB6D  opcodes 0x7D
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 7D:81
+   8 instructions 0x005DAB6D..0x005DAB86, ends: loop
+   calls: rd32 005DC790
+   stream advances: 4
+
+target 0x005DAB8B  opcodes 0x7E
+   meaning: READ array element address: index (popped) checked 0 <= i < [data + d8], pushes base + i * size (else a debug print + handler)
+   driven (final24 counter run, original only): 7E:74
+   73 instructions 0x005DAB8B..0x005DAC7B, ends: loop
+   calls: 005DD030 rd32@ id id id rd32 rd32@ rd32@ push1 005DF570 id
+   virtual: vf9 vf5
+   null-handler sites (call eax): 1
+   ctx fields: +0x0 +0x2A +0x8C
+   stream advances: 0xc 0xc
+
+target 0x005DAC85  opcodes 0x7F
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 7F:100
+   7 instructions 0x005DAC85..0x005DAC9F, ends: loop
+   calls: push1
+   ctx fields: +0x2A +0x5A
+
+target 0x005DACA4  opcodes 0x96
+   meaning: READ native method call (receiver = top record object or ctx vf0(name, 0)); arg / result counts from the dword at +6; 0x005DD130 call; nested -> wait list stop
+   driven (final24 counter run, original only): 96:142
+   135 instructions 0x005DACA4..0x005DAE93, ends: loop
+   calls: rd16 005E9390 rd16 005E9390 00619070 rd16 rd32@ 005DD090 005DC110 005DCFC0 0040C960 005DD1E0 005DC050 005DCE50 0040C960 005DD1E0 00403860 005DBEE0 0040C960 0040C970 005DD130 005DD3F0 0040C960
+   virtual: vf0 vf5 vf1 vf10
+   ctx fields: +0x0 +0x2A +0x42 +0x84
+   stream advances: 0xa
+
+target 0x005DAE98  opcodes 0x97
+   meaning: READ native call on an object named by a variable / data word (same tail as 0x96)
+   driven (final24 counter run, original only): 97:148
+   103 instructions 0x005DAE98..0x005DB01B, ends: loop
+   calls: rd16 005E9390 rd16 rd16 var id rd32@ 0040C960 005DD1E0 005DC050 005DCE50 0040C960 005DD1E0 00403860 005DBEE0 0040C960 0040C970 005DD130 005DD3F0 0040C960
+   virtual: vf5
+   ctx fields: +0x2A +0x42 +0x84 +0x8C
+   stream advances: 0xa
+
+target 0x005DB020  opcodes 0x83
+   meaning: READ type cast by inline name ('int' / 'float') via ctx vf0
+   driven (final24 counter run, original only): 83:125
+   48 instructions 0x005DB020..0x005DB0A0, ends: loop
+   calls: 00619070 push1 00619070 push2 005DCF10
+   virtual: vf0 vf10
+   ctx fields: +0x0 +0x2A
+   cursor stores: eax
+
+target 0x005DB0A5  opcodes 0x98
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 98:125
+   16 instructions 0x005DB0A5..0x005DB0D6, ends: loop
+   calls: rd16 005E78E0 push3
+   ctx fields: +0x2A
+   cursor stores: ecx
+
+target 0x005DB0DB  opcodes 0x80
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 80:102
+   42 instructions 0x005DB0DB..0x005DB15D, ends: loop
+   calls: 005DD030 rd16 var 005DC110 id var 00569060 005DC110 005DC060
+   virtual: vf1
+   ctx fields: +0x0 +0x2A +0x8C
+   stream advances: 2
+
+target 0x005DB162  opcodes 0x81
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 81:121
+   40 instructions 0x005DB162..0x005DB1DF, ends: loop
+   calls: 005DD030 pop32 var 005DC110 005DC110 var 00569060 005DC110 005DC060
+   virtual: vf1
+   ctx fields: +0x0 +0x2A +0x8C
+
+target 0x005DB1E4  opcodes 0x86
+   meaning: READ member access by inline name on the top record: int / float members (Fuzzy, Float, Bool, Int, stateref ...) by _stricmp, object members (vf6), else handler
+   driven (final24 counter run, original only): 86:118
+   225 instructions 0x005DB1E4..0x005DB4E7, ends: loop
+   calls: 005DD090 005820D0 005DC080 005DD030 005DD220 id 005DC060 00619070 pop32 push2 00619070 pop32 push2 00619070 pop32 push1 00619070 00619070 00619070 00619070 00619070 00619070 00619070 00619070 0040C960 005DD1E0 005DC050 005DCE50 0040C960 005DD1E0 00403860 005DBEE0 0040C960 0040C970 005DD130 popf 005A145C push1
+   virtual: vf6 vf0 vf5 vf1
+   null-handler sites (call eax): 1
+   ctx fields: +0x0 +0x2A
+   cursor stores: edx
+
+target 0x005DB4EC  opcodes 0x87
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 87:125
+   25 instructions 0x005DB4EC..0x005DB545, ends: loop
+   calls: popf push2 push2
+   ctx fields: +0x2A
+
+target 0x005DB54A  opcodes 0x89 0x8A 0x8B 0x8C
+   meaning: READ int op-assign variable/data op= value-of-operand-2 (0x89..0x8C = + - * /; div checks 0; the variable path of / passes the VALUE to 0x005E79E0 at 0x005DB612: an original bug)
+   driven (final24 counter run, original only): 89:110 8A:117 8B:131 8C:112
+   110 instructions 0x005DB54A..0x005DB855, ends: loop; sub-tables 0x005DBE50[ebx] 0x005DBE60[ebx]
+   calls: rd16 rd16 var id var 005DC340 var 005DC340 var 005DC4C0 var 005DC4D0 005D7AD0
+   ctx fields: +0x8C
+   stream advances: 4 4 4 4 4 4 4 4 4
+
+target 0x005DB6AD  opcodes 0x8D 0x8E 0x8F 0x90
+   meaning: READ float op-assign (0x8D..0x90 = + - * /; / checks the divisor vs 0.0)
+   driven (final24 counter run, original only): 8D:104 8E:101 8F:110 90:125
+   121 instructions 0x005DB6AD..0x005DB855, ends: loop; sub-tables 0x005DBE70[eax] 0x005DBE80[eax]
+   calls: rd16 rd16 var id var 005DC480 var 005DC480 var 005DC4E0 var 005DC550 005D7AD0
+   ctx fields: +0x8C
+   stream advances: 4 4 4 4 4 4 4 4 4
+
+target 0x005DB85A  opcodes 0x91
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 91:114
+   32 instructions 0x005DB85A..0x005DB8D8, ends: loop
+   calls: rd32 005DD130 pop32 push1 0040C960
+   ctx fields: +0x2A +0x36 +0x98
+   stream advances: 4 4
+
+target 0x005DB8DD  opcodes 0x92
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 92:118
+   3 instructions 0x005DB8DD..0x005DB8E4, ends: loop
+   calls: 005E7630
+
+target 0x005DB8E9  opcodes 0x93
+   meaning: READ pop int: > 0 -> ctx+4 (budget word) := it, else step count := 1,000,000
+   driven (final24 counter run, original only): 93:110
+   18 instructions 0x005DB8E9..0x005DB929, ends: loop
+   calls: 005DD030 id id 005DD960
+   ctx fields: +0x2A
+
+target 0x005DB92E  opcodes 0x94
+   meaning: READ step count := rd32
+   driven (final24 counter run, original only): 94:120
+   5 instructions 0x005DB92E..0x005DB940, ends: loop
+   calls: rd32
+   stream advances: 4
+
+target 0x005DB945  opcodes 0x99
+   meaning: READ push the object a reference word names (0x005DCF10)
+   driven (final24 counter run, original only): 99:105
+   23 instructions 0x005DB945..0x005DB987, ends: loop
+   calls: pop32 var id 005DCF10 005DCF10
+   ctx fields: +0x2A +0x8C
+
+target 0x005DB98C  opcodes 0x9A
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 9A:116
+   3 instructions 0x005DB98C..0x005DB993, ends: loop
+   calls: 005E7900
+
+target 0x005DB998  opcodes 0x9B
+   meaning: SUMMARY see the calls / fields below (not read opcode by opcode in session 1)
+   driven (final24 counter run, original only): 9B:123
+   3 instructions 0x005DB998..0x005DB99F, ends: loop
+   calls: 005E7960
+
+target 0x005DB9A4  opcodes 0x9C
+   meaning: READ set the 0x9B flag bits (0x005DD420(1)) unless nested
+   driven (final24 counter run, original only): 9C:140
+   8 instructions 0x005DB9A4..0x005DB9BC, ends: loop
+   calls: 005DD3F0 005DD420
+
+target 0x005DB9C1  opcodes 0x9D
+   meaning: READ if 0x9A bit 12: clear flags, stop when the wait list is non-empty
+   driven (final24 counter run, original only): 9D:124
+   15 instructions 0x005DB9C1..0x005DB9FB, ends: loop
+   calls: 005DD400 005DD420 0040C960
+   ctx fields: +0x42
+
+target 0x005DBA00  opcodes 0x84 0x85
+   meaning: READ default (opcode > 0x9D and 0x84 / 0x85): debug print 'Script Exception: Invalid ...' + null handler
+   driven (final24 counter run, original only): 84:124 85:122
+   21 instructions 0x005DBA00..0x005DBA39, ends: loop
+   calls: 005DF570
+   virtual: vf9 vf5
+   null-handler sites (call eax): 1
+   ctx fields: +0x0
+
+

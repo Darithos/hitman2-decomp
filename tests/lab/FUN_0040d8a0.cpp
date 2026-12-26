@@ -1,0 +1,15 @@
+// Differential test: FUN_0040d8a0 (0x0040D8A0) against the original code. thiscall, no stack arguments; initialises 3 fields; EAX = this (full dword compared).
+#include "lab.h"
+#include "../../src/engine/FUN_0040d8a0.cpp"
+
+LAB_TEST(0x0040D8A0, 17, FUN_0040d8a0) {
+    typedef void*(__thiscall * Fn)(void*);
+    const Fn original = (Fn)0x0040D8A0;
+    alignas(16) uint8_t self[0x30];
+    lab::Scene sc;
+    sc.add(self, sizeof self);
+    for (int i = 0; i < 4000; ++i) {
+        lab::fill(c.rng, self, sizeof self);
+        lab::Both(c, sc, c.rng.u32(), [&] { return (uint32_t)(uintptr_t)original(self); }, [&] { return (uint32_t)(uintptr_t)h2::impl::FUN_0040d8a0(self, nullptr); });
+    }
+}

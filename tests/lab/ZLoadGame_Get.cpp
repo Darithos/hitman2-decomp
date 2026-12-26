@@ -1,0 +1,20 @@
+// Differential test: ZLoadGame_Get (0x0042BAC0) against the original code, with a mock vtable that fills the destination with scripted bytes.
+#include "lab.h"
+#include "../../src/game/ZLoadGame_Get.cpp"
+
+LAB_TEST(0x0042BAC0, 15, ZLoadGame_Get) {
+    typedef uint32_t(__thiscall * Fn)(void*, void*);
+    const Fn original = (Fn)0x0042BAC0;
+    lab::MockVT vt;
+    vt.set(6, (void*)&lab::MockBytesIn<6>::fn);
+    alignas(16) uint8_t self[0x40], dst[0x10];
+    lab::Scene sc;
+    sc.add(self, sizeof self);
+    sc.add(dst, sizeof dst);
+    for (int i = 0; i < 3000; ++i) {
+        lab::fill(c.rng, self, sizeof self);
+        lab::fill(c.rng, dst, sizeof dst);
+        lab::putp(self, 0, vt.slot);
+        lab::Both(c, sc, c.rng.u32(), [&] { return original(self, dst); }, [&] { return h2::impl::ZLoadGame_Get(self, nullptr, dst); });
+    }
+}

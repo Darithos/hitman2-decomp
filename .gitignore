@@ -1,0 +1,34 @@
+# Never commit game files.
+/game/
+*.exe
+*.dll
+*.gms
+*.zgf
+*.prm
+*.bin
+*.buf
+*.anm
+*.loc
+*.tex
+*.wav
+*.zip
+*.iso
+
+# Ghidra projects and raw decompiler output
+*.gpr
+*.rep/
+*.gzf
+/decomp/
+
+# Build output and local files
+/build*/
+/out/
+.vs/
+*.pdb
+*.lib
+*.obj
+CMakeUserPresets.json
+__pycache__/
+*.pyc
+h2re.ini
+*.log

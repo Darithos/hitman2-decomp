@@ -1,0 +1,20 @@
+// ZActor::vf360 -- 0x0046A020 -- store the stack argument as a dword at this+0x5CE (unaligned field) and return it.
+//
+//   uint32_t __thiscall ZActor_vf360(ZActor* this, uint32_t value);     // RET 4; EAX = value (the original: mov eax,[esp+4] ; mov [ecx+0x5CE],eax ; ret 4)
+//
+// this+0x5CE (4 bytes, raw bits, no float conversion) = value;  return value;
+// EAX at the RET: the argument itself, ALL 32 bits (callers may read it although the function looks void). EAX does not depend on the caller's EAX.
+// Verified in the function lab (tests/lab/ZActor_vf360.cpp): full EAX, post-state of the whole object. Not hooked into the game.
+#include <cstdint>
+#include "h2/mem.h"
+
+namespace h2::impl {
+
+using h2::wr;
+
+uint32_t __fastcall ZActor_vf360(void* self, void* /*edx*/, uint32_t value) {
+    wr<uint32_t>(self, 0x5CE, value);
+    return value;
+}
+
+} // namespace h2::impl

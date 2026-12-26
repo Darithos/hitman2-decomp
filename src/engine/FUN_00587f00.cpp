@@ -1,0 +1,22 @@
+// FUN_00587f00 -- 0x00587F00 -- scalar-deleting-destructor stub: run the base destructor body (0x00567410), free `this` when bit 0 of the argument is set, return this.
+//
+//   FUN_00587f00* __thiscall FUN_00587f00(FUN_00587f00* this, uint32_t flags);        // RET 4; EAX = this on both paths
+//
+// callThis(0x00567410, this);                        // base destructor body (stores vtable 0x0065D648 into [this]), __thiscall, no stack args, result ignored
+// if (flags & 1) delete(this);                       // 0x004029D0, __cdecl with one stack argument (the caller pops it); its result is ignored
+// return this;
+// Only bit 0 of the low byte is tested (`test byte [esp+8],1`). Referenced only from vtable data at 0x0065DAC0 (no direct caller).
+// Verified in the function lab (tests/lab/FUN_00587f00.cpp). Not hooked into the game.
+#include <cstdint>
+#include "h2/mem.h"
+#include "h2/vcall.h"
+
+namespace h2::impl {
+
+uint32_t __fastcall FUN_00587f00(void* self, void* /*edx*/, uint32_t flags) {
+    h2::callThis<uint32_t>(0x00567410, self);
+    if (flags & 1u) h2::callCdecl<uint32_t>(0x004029D0, self);
+    return static_cast<uint32_t>(reinterpret_cast<uintptr_t>(self));
+}
+
+} // namespace h2::impl

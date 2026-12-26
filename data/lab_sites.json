@@ -1,0 +1,2561 @@
+{
+"00425D50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004423E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00474370": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00475530": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"004755F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00476E80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"004793A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+28
+]
+}
+}
+],
+"00503E90": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00504500": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"005046D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00504FA0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00504FD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00505020": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00505050": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00505780": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"0042ACD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0042AD80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0042AE50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0042B7D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0042B9D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0041D090": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041FCE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041FD00": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00422280": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00422DC0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004240F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00424300": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00424310": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00424320": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00424330": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00424340": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043B950": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0043B960": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0043D0C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D0D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D0E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D0F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D100": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D110": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0043D120": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0043D130": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D140": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0043D150": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D160": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0043D170": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D180": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D190": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0043D200": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043D210": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043E860": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043E870": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043EDE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0043F960": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00442270": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00455160": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00456CD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0047CAE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0047E2F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"0047E300": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0047E310": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00484A40": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"004C0E20": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0050A3C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00519E00": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0053E9C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"00561DB0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00590140": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"005953F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0050FF70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"0051E670": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005904B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00592970": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005929C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00592A10": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00592A20": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"005954F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005958D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BAE00": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BEC80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"004BECD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"004BECE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BED60": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BF0A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+20
+]
+}
+}
+],
+"004C0C10": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"004C1050": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"004C4020": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+20
+]
+}
+}
+],
+"00534410": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00534430": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"005345B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0042C8A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0042F6E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0043A2E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0043AAD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004458E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044B5C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0044D130": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0044EE60": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004549B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00454DE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0045EC80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0045FE70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00470780": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"00470990": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004709C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004715C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004715E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00471660": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00471820": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0047AF50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00480700": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004864C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"004C1110": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004C1920": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004C3100": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"004C34D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"004C3550": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004F57D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00561AF0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00598F70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00598F90": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005C8DA0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"00430450": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0050A630": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00475650": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044D570": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0041F260": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0041F280": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041F160": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00421C30": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"004234F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00521090": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00521650": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00513280": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BEDC0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"004BAD20": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BAD80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BEB40": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0044DB70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044DF20": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0059AF70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"0044D800": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044DE70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"004549D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00460640": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041B2F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00415C70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004118E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00411EE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041A620": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0040CA50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004285C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"00428640": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"004246F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00428670": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00428650": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"005FB090": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004283E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005FB070": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0042C190": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005FA330": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": false
+}
+}
+],
+"0044C020": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044D540": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044D7A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0044DDF0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"00455150": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0044D360": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005B4070": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005C0250": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"005C82D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"005B3320": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005B3330": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005B4670": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005B31A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005C8D80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005EAC50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005D4D80": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005DC730": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+16
+]
+}
+}
+],
+"005D6320": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005D6340": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"005DDA50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"005DE360": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005E74F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005D6070": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"005D6730": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"005D4FD0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005F4400": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005F9310": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00527E50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0052B100": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+20
+]
+}
+}
+],
+"00520820": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00501F50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+8
+]
+}
+}
+],
+"00525510": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0050FF90": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0054D930": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"0053A0A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005888A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004BBFE0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00565E90": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004DFA10": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0042F6B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00599730": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00402950": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0051C140": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": []
+}
+}
+],
+"0051D830": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0054C760": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+4
+]
+}
+}
+],
+"004FC3B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FC8A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FCB60": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FD4C0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FE260": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FFA10": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004FFD70": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00417B50": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004C6880": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004CF1F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00425C00": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0040B8B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00408D60": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005ED3A0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": false
+}
+}
+],
+"00403060": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004CD6E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"004D07B0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0,
+4,
+8,
+12
+]
+}
+}
+],
+"004D07F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0,
+4,
+8,
+12
+]
+}
+}
+],
+"005F2610": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0,
+4
+]
+}
+}
+],
+"004F06E0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+},
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"0041BAB0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00457AB0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+12
+]
+}
+}
+],
+"005529F0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"005435D0": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+],
+"00425C40": [
+{
+"kind": "tailjmp",
+"callee": {
+"known": true,
+"ret_imm": [
+0
+]
+}
+}
+]
+}

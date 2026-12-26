@@ -1,0 +1,19 @@
+// Differential test: ZGEOM_Inventory_ClassInfo_init (0x0049DC10) against the original code. The only call, 0x00447B50 (__thiscall, 13 stack dwords, RET 52), is mocked:
+// the mock logs `this` (the static ClassInfo address) and all 13 arguments (including the 16-byte record passed by value) and returns a full random 32-bit EAX.
+#include "lab.h"
+#include "callmock.h"
+#include "../../src/items/ZGEOM_Inventory_ClassInfo_init.cpp"
+
+LAB_TEST(0x0049DC10, 73, ZGEOM_Inventory_ClassInfo_init) {
+    typedef uint32_t(__cdecl * Fn)();
+    const Fn original = (Fn)0x0049DC10;
+    lab::CallMocks cm;
+    cm.mock(0x00447B50, (void*)&lab::MockU32<0x00447B50, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t, uint32_t>::fn);
+    cm.sites({0x0049DC51});
+    if (!cm.ok()) c.fail("call mock setup failed");
+    alignas(16) uint8_t dummy[16] = {};
+    lab::Scene sc;
+    sc.add(dummy, sizeof dummy);
+    for (int i = 0; i < 3000; ++i)
+        lab::Both(c, sc, c.rng.u32(), [&] { return original(); }, [&] { return h2::impl::ZGEOM_Inventory_ClassInfo_init(nullptr, nullptr); });
+}
